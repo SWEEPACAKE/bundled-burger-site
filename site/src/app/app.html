@@ -1,0 +1,16 @@
+<div class="background-container">
+  <app-navbar [mesLiens]="menuLinks"></app-navbar>
+  @if(tokenObtenu()) {
+    <app-header></app-header>
+  }
+</div>
+@if(tokenObtenu()) {
+  <app-bandeau-boutons></app-bandeau-boutons>
+  <app-about-us></app-about-us>
+  <app-hot-deals></app-hot-deals>
+  <app-our-menu></app-our-menu>
+  <app-testimonies></app-testimonies>
+  <app-video></app-video>
+  <app-contact-us></app-contact-us>
+}
+<app-footer [mesLiens]="footerLinks"></app-footer>

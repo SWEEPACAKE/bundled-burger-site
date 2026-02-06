@@ -1,0 +1,58 @@
+<div class="container" id="home">
+    <nav class="navbar d-flex align-items-start justify-content-between" id="monNavbar">
+        <a class="navbar-brand d-inline-block" href="#">
+            <img src="images/logo.png" class="img-fluid logo_menu mx-3"/>
+        </a>
+        <div class="w-xl-100 text-center">
+            <ul class="navbar-nav mr-auto d-none d-xl-flex flex-xl-row justify-content-xl-center w-xl-100">
+                @for(menuItem of mesLiens; track menuItem.id) {
+                    @if(menuItem.id == 6) {
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-yellow" [href]="menuItem.lien">
+                                {{ menuItem.libelle }}
+                            </a>
+                        </li>
+                    } @else {
+                        <li class="nav-item">
+                            <a id="menuItem{{menuItem.id}}" [class]="menuItem.id == 1 ? 'active nav-link' : 'nav-link'" [href]="menuItem.lien" (click)="menuItem.toggleMenus()">
+                                {{ menuItem.libelle }}
+                            </a>
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
+        <button class="navbar-toggler navbar-dark mx-2 d-inline-block d-xl-none" type="button" data-bs-toggle="offcanvas" href="#menuSideBar" role="button" aria-controls="menuSideBar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="menuSideBar" aria-labelledby="menuSideBarLabel">
+            <div class="offcanvas-header">
+                <a class="navbar-brand d-inline-block" href="#">
+                    <img src="images/logo.png" class="img-fluid logo_menu"/>
+                </a>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <nav>
+                    <ul class="list-unstyled text-center">
+                        @for(menuItem of mesLiens; track menuItem.id) {
+                            @if(menuItem.id == 6) {
+                                <li class="nav-item my-2">
+                                    <a class="nav-link btn btn-yellow" [href]="menuItem.lien">
+                                        {{ menuItem.libelle }}
+                                    </a>
+                                </li>
+                            } @else {
+                                <li class="nav-item my-2">
+                                    <a id="mobileMenuItem{{menuItem.id}}" [class]="menuItem.id == 1 ? 'active nav-link' : 'nav-link'" [href]="menuItem.lien" (click)="menuItem.toggleMenus()">
+                                        {{ menuItem.libelle }}
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </nav>
+</div>

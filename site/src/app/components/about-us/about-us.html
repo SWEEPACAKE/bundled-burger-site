@@ -1,0 +1,13 @@
+@if(monArticle(); as article) {
+    <div id="about-us" class="bg-about-us" style="background-image:url('{{ article.photoUrl }}')">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-5 offset-lg-7">
+                    <h2>{{ article.titre }}</h2>
+                    <h3 [innerHTML]="article.sous_titre | formatHashtag"></h3>
+                    <p>{{ article.contenu }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,50 @@
+@use '../../../variables';
+
+footer {
+    padding: 40px 0;
+    background-color: variables.$orange;
+    color: #fff;
+    h4 {
+        font-family: variables.$roboto;
+    }
+    ul {
+        li {
+            margin: 5px 0;
+            &::marker {
+                content: "➤ ";
+            }
+            a {
+                padding: 0 0 0 5px;
+                font-family: variables.$roboto;
+                text-decoration: none;
+                color: #FFF;
+            }
+        }
+    }
+    p {
+        
+        font-family: variables.$roboto;
+    }
+    #newsletter {
+        input {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        span {
+            color: variables.$yellow;
+        }
+        .btn-yellow {
+            padding: 5px 10px;
+            font-size: 14px;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+    }
+    hr {
+        border-top: 2px solid #FFF;
+        opacity: 1;
+    }
+    img {
+        margin: 10px 8px;
+    }
+}

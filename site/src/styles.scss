@@ -1,0 +1,82 @@
+@use 'variables';
+@use "swiper/css";
+@use "swiper/css/navigation";
+@use "swiper/css/pagination";
+
+
+.highlight {
+    color: variables.$yellow;
+}
+
+
+body {
+    overflow-x: hidden;
+    h1, h2, h3 {
+        font-family: variables.$roboto;
+        font-weight: 900;
+    }
+
+    h2 {
+        color: variables.$yellow;
+        font-weight: 300;
+        font-size: 36px;
+    }
+    h3 {
+        color: #FFF;
+        border-top: 2px solid variables.$yellow;
+        margin: 25px 0;
+        padding: 25px 0;
+        display: inline-block;
+        strong {
+            color: variables.$yellow;
+        }
+    }
+    .container {
+        .btn {
+            font-weight: 900;
+            border: 0px;
+            border-radius: 8px;
+            padding: 2px 40px;
+            font-family: variables.$roboto;
+            font-size: 20px;
+            &.btn-yellow {
+                color: #000;
+                background-color: variables.$yellow;
+            }
+            &.btn-orange {
+                color: #FFF;
+                background-color: variables.$orange;
+            }
+        }
+        .contain-info  {
+            margin: 0 auto;
+            max-width: 250px;
+            h4 {
+                font-family: variables.$roboto;
+                color: variables.$yellow;
+            }
+            p {
+                color: #FFF;
+                margin-bottom: 0.4rem;
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 768px) {
+    body {
+        h3 {
+            font-size: 72px;
+        }
+    }
+}
+@media screen and (min-width: 1440px) {
+    body {
+        .container {
+            max-width : 1120px;
+            .btn {
+                font-size: 24px;
+            }
+        }
+    }
+}

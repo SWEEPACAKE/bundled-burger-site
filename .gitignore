@@ -1,0 +1,7 @@
+api/src/vendor
+api/src/.env
+api/src/.env.local
+site/.vscode
+site/node_modules
+site/.angular
+site/.editorconfig

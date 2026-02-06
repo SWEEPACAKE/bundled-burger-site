@@ -1,0 +1,55 @@
+@if(monArticle(); as article) {
+
+    <div id="contact-us" class="bg-contact-us">
+        <div class="container">
+            <div class="text-center">
+                <h2>{{ article.titre }}</h2>
+                <h3 [innerHTML]="article.sous_titre | formatHashtag" ></h3>
+            </div>
+            <div class="row">
+                <div class="col-12 col-md-6 py-4">
+                    <h4 class="mb-4">Ask us anything !</h4>
+                    @if(!isFormulaireSent()) {
+                        <form [formGroup]="monFormulaire" (ngSubmit)="submitFormContact()">
+                            <div class="row">
+                                <div class="col-12 col-md-6">
+                                    <input type="text" formControlName="name" class="form-control" [class.is-invalid]="this.monFormulaire.get('name')?.touched && this.monFormulaire.get('name')?.invalid" placeholder="Your name"/>
+                                    @if(this.monFormulaire.get('name')?.touched && this.monFormulaire.get('name')?.hasError('required')) {
+                                        <span class="text-danger small mt-1">Le nom est obligatoire</span>
+                                    }
+                                    @if(this.monFormulaire.get('name')?.touched && this.monFormulaire.get('name')?.hasError('minlength')) {
+                                        <span class="text-danger small mt-1">Le nom doit faire au moins 3 caractères</span>
+                                    }
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <input type="email" formControlName="email" class="form-control" [class.is-invalid]="this.monFormulaire.get('email')?.touched && this.monFormulaire.get('email')?.invalid" placeholder="Your email"/>
+                                    @if(this.monFormulaire.get('email')?.touched && this.monFormulaire.get('email')?.hasError('required')) {
+                                        <span class="text-danger small mt-1">L'email est obligatoire</span>
+                                    }
+                                    @if(this.monFormulaire.get('email')?.touched && this.monFormulaire.get('email')?.hasError('email')) {
+                                        <span class="text-danger small mt-1">L'email doit être valide</span>
+                                    }
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <textarea placeholder="Your message" rows="7" formControlName="message" class="form-control" [class.is-invalid]="this.monFormulaire.get('message')?.touched && this.monFormulaire.get('message')?.hasError('required')"></textarea>
+                                    @if(this.monFormulaire.get('message')?.touched && this.monFormulaire.get('message')?.hasError('required')) {
+                                        <span class="text-danger small mt-1">Le message est obligatoire</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="w-100 text-center text-md-start">
+                                <button type="submit" class="btn btn-orange mt-4" [disabled]="this.monFormulaire.invalid">SEND</button>
+                            </div>
+                        </form>
+                    } @else {
+                        <p class="text-white">Votre demande de contact a bien été enregistrée :)</p>
+                    }
+                </div>
+                <div class="col-12 col-md-6 text-center py-4">
+                    <div class="contain-info text-start" [innerHTML]="article.contenu"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}

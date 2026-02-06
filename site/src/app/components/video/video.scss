@@ -1,0 +1,13 @@
+.contain-video-poster {
+    background-image: url('../../../../public/images/video-poster.png');
+    background-size: cover;
+    height: 100vh;
+    position: relative; 
+    img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+    }   
+}

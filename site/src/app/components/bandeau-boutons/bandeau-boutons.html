@@ -1,0 +1,18 @@
+<div class="background-noir">
+    <div class="container">
+        <div class="row">
+            @for(categorie of listeCategories(); track categorie.id) {
+                <div class="col-12 col-md-4">
+                    <a href="#" class="bouton-image" id="bouton-burger">
+                        <img [src]="categorie.photoUrl"/>
+                        <div class="button-content">
+                            <h4 class="mb-0 mt-3">{{ categorie.nom }}</h4>
+                            <p>{{ categorie.sous_titre }}</p>
+                            <p class="readmore">Read more</p>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

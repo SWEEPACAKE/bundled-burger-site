@@ -1,0 +1,116 @@
+@use '../../../variables';
+
+.testimonies-bg {
+    background-color: variables.$bg-primary;
+    padding: 80px 0px 40px;
+    .container {
+
+        swiper-container {
+            --swiper-navigation-color: #{variables.$yellow};
+            
+            --swiper-pagination-color: #{variables.$yellow};
+            --swiper-pagination-bullet-size: 15px;
+            --swiper-pagination-bullet-horizontal-gap: 15px;
+            --swiper-pagination-bullet-inactive-color: transparent;
+            --swiper-pagination-bullet-inactive-opacity: 1;
+
+            --swiper-pagination-bottom: 0px;
+        }
+        swiper-container::part(bullet) {
+            background-color: transparent;
+            outline: 2px solid #{variables.$yellow};
+            outline-offset: -1px; // optionnel, pour coller au cercle
+            opacity: 1;
+        }
+
+        swiper-container::part(bullet-active) {
+            background-color: #{variables.$yellow};
+            outline: 2px solid #{variables.$yellow};
+        }
+        h2 {
+            color: variables.$yellow;
+            font-weight: 300;
+            font-size: 36px;
+        }
+        
+        swiper-slide {
+            .contain_slide {
+                max-width: 350px;
+                margin: 25px auto;
+                .contain_temoignage {
+                    background-color: variables.$light-gray;
+                    padding: 15px 15px;
+                    border-radius: 15px 15px 15px 0px;
+                    position: relative;
+                    h4 {
+                        font-family: variables.$roboto;
+                        color: #FFF;
+                        font-size: 24px;
+                        font-weight: 700;
+                        text-transform: uppercase;
+                    }
+                    small {
+                        color: rgb(121 121 121);
+                        font-size: 10px;
+                    }
+                    .star_row {
+                        img {
+                            max-width: 25px;
+                            margin: 0 5px 15px;
+                        }
+                    }
+                    p {
+                        font-family: variables.$roboto;
+                        color: #FFF;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .testimonies-bg {
+        .container {
+            swiper-slide {
+                .contain_slide {
+                    max-width: 550px;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .testimonies-bg {
+        .container {
+            max-width: 1400px;
+            swiper-container {
+                --swiper-pagination-bullet-size: 25px;
+                swiper-slide {
+                    .contain_slide {
+                        max-width: 1000px;
+                        img {
+                            width: 350px;
+                        }
+                        .contain_temoignage {
+                            margin-left: 100px;
+                            &::after {
+                                content: '';
+                                position: absolute;
+                                bottom: 0px;
+                                left: -60px;
+                                width: 0;
+                                height: 0;
+
+                                border-left: 32px solid transparent;
+                                border-top: 32px solid transparent;
+                                border-right: 32px solid variables.$light-gray; // couleur de la bulle
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

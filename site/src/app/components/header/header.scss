@@ -1,0 +1,27 @@
+@use '../../../variables';
+#header_text {
+    h1 {
+        color: #FFF;
+        span {
+            color: variables.$yellow;
+        }
+    }
+}
+
+@media screen and (min-width: 768px) {
+    #header_text {
+        max-width: 440px;
+        h1 {
+            font-size: 72px;
+        }
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .container {
+        margin-top:-50px;
+        #header_image {
+            margin-right: -120px;
+        }
+    }
+}

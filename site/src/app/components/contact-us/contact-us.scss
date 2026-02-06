@@ -1,0 +1,33 @@
+@use '../../../variables';
+.bg-contact-us {
+    padding: 80px 0 40px;
+    background-color: variables.$bg-primary;
+    h4 {
+        font-family: variables.$roboto;
+        color: variables.$yellow;
+    }    
+    input, textarea {
+        background-color : variables.$light-gray;
+        border: 0px;
+        color: #FFF;
+        &::placeholder {
+            color: #FFF;
+        }    
+    }
+
+
+    span {
+        &.text-danger {
+            color: variables.$yellow !important;
+        }
+    }
+
+}
+
+@media screen and (min-width: 1440px) {
+    .bg-contact-us {
+        .btn-orange {
+            padding: 10px 75px;
+        }
+    }
+}

@@ -1,0 +1,11 @@
+.background-container {
+    background-image: url('../../public/images/header-bg.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 90vh;
+}
+@media screen and (min-width: 992px) {
+   .background-container {
+        height: 115vh;
+    } 
+}

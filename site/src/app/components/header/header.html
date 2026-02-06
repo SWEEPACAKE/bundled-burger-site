@@ -1,0 +1,15 @@
+<div class="container">
+    <div class="d-flex flex-column-reverse flex-md-row align-items-center justify-content-md-between">
+        @if (monArticle(); as article) {
+            <div id="header_text">
+                <h1 [innerHTML]="article.titre | formatHashtag"></h1>
+                <div class="btn btn-orange mt-4">
+                    {{ article.libelle_lien }}
+                </div>
+            </div>
+            <div id="header_image">
+                <img [src]="article.photoUrl" class="img-fluid my-4 my-md-none"/>
+            </div>
+        }
+    </div>
+</div>

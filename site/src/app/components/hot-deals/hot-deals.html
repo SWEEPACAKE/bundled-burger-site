@@ -1,0 +1,18 @@
+@if(monArticle(); as article) {
+    <div id="hot-deals" class="hot-deals">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-6">
+                    <div class="text-content">
+                        <h2>{{ article.titre }}</h2>
+                        <h3 [innerHTML]="article.sous_titre | formatHashtag"></h3>
+                        <p>{{ article.contenu }}</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 text-lg-center">
+                    <img [src]="article.photoUrl" class="img-fluid"/>
+                </div>
+            </div>
+        </div>
+    </div>
+}

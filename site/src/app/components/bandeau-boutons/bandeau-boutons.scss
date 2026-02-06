@@ -1,0 +1,66 @@
+@use '../../../variables';
+.background-noir {
+    background-color: variables.$bg-primary;
+    padding: 50px 0;
+    a {
+        margin: 10px auto;
+        display: inline-block;
+        overflow: hidden;
+        position: relative;
+        height: 110px;
+        width: 100%;
+        background-color: transparent;
+        text-decoration: none;
+        font-family: variables.$roboto;
+        transition: all 0.3s ease;
+        img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        .button-content {
+            position: absolute; 
+            left: 180px; 
+            right: 0; 
+            margin-inline: auto; 
+            z-index: 4;
+            h4 {
+                text-transform: uppercase;
+                color: #FFF;
+            }
+            p {
+                font-size: 15px;
+                color: #FFF;
+                &.readmore {
+                    font-size: 12px;
+                    text-transform: uppercase;
+                    color: variables.$yellow;
+                }
+            }
+        }
+        &#bouton-drinks {
+            .button-content {
+                p {
+                    &.readmore {
+                        color: #000;
+                    }
+                }
+            }
+        }
+        &:hover {
+            transform: scale(1.1);
+        }
+    }
+
+}
+@media screen and (min-width: 992px) {
+    .background-noir {
+        a {
+            max-width: 330px;
+            .button-content {
+                left: 110px;
+            }
+        }
+    }
+}

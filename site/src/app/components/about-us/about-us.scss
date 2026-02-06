@@ -1,0 +1,12 @@
+@use '../../../variables';
+.bg-about-us {
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 80px 0px;
+    h3 {
+        border-bottom: 2px solid variables.$yellow;
+    }
+    p {
+        color: #FFF;
+    }
+}
